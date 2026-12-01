@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFF8E7;
+  --color-cream-deep: #F6ECD4;
+  --color-ink: #1D1B18;
+  --color-ink-muted: #5C564D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8E7;
+    color: #1D1B18;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tactile-btn-light {
+  box-shadow: 0 3px 0 0 rgba(20, 20, 18, 0.85);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.tactile-btn-light:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 rgba(20, 20, 18, 0.88);
+}
+
+.tactile-btn-light:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(20, 20, 18, 0.85);
+}
+
+.tactile-btn-dark {
+  box-shadow: 0 3px 0 0 rgba(10, 10, 9, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.tactile-btn-dark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 rgba(10, 10, 9, 0.6);
+}
+
+.tactile-btn-dark:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(10, 10, 9, 0.5);
+}
+
+@keyframes pintGlideInRight {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(230px, -38px, 0) scale(0.62);
+    filter: blur(2.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pintDropOutWave {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-40px, 275px, 0) scale(0.84);
+    filter: blur(2px);
+  }
+}
+
+@keyframes pintRiseFromWave {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 250px, 0) scale(0.84);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes pintGlideOutRight {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(230px, -38px, 0) scale(0.62);
+    filter: blur(2.5px);
+  }
+}
+
+@keyframes copyFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anim-pint-in-next {
+  animation: pintGlideInRight 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-pint-out-next {
+  animation: pintDropOutWave 540ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.anim-pint-in-prev {
+  animation: pintRiseFromWave 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-pint-out-prev {
+  animation: pintGlideOutRight 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-copy-in {
+  animation: copyFadeSlide 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes snowDrift {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(26px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes slideTimerFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.snow-mote {
+  animation-name: snowDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes flavorParticleFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot-start, 0deg));
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--p-opacity, 0.78);
+  }
+  35% {
+    transform: translate3d(var(--sway-x, 18px), 310px, 0)
+      rotate(calc(var(--rot-start, 0deg) + (var(--rot-end, 180deg) - var(--rot-start, 0deg)) * 0.35));
+  }
+  70% {
+    transform: translate3d(calc(var(--drift-x, 10px) - var(--sway-x, 18px) * 0.45), 640px, 0)
+      rotate(calc(var(--rot-start, 0deg) + (var(--rot-end, 180deg) - var(--rot-start, 0deg)) * 0.7));
+    opacity: var(--p-opacity, 0.78);
+  }
+  88% {
+    opacity: calc(var(--p-opacity, 0.78) * 0.6);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 10px), 950px, 0) rotate(var(--rot-end, 180deg));
+    opacity: 0;
+  }
+}
+
+@keyframes particlesFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes particlesFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.flavor-particle-item {
+  opacity: 0;
+  animation-name: flavorParticleFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+
+.anim-particles-fade-out {
+  animation: particlesFadeOut 520ms ease-out forwards;
+}
+
+.anim-particles-fade-in {
+  animation: particlesFadeIn 420ms ease-out forwards;
+}
+
+.slide-timer-fill {
+  transform-origin: left center;
+  animation: slideTimerFill 4500ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Creamy — Artisanal Ice Cream",
+  "description": "Animated artisanal ice cream storefront with interactive flavor carousel, size customization, scoop menu, and cold-pack delivery checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
